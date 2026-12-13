@@ -1,0 +1,61 @@
+
+<div class="container">
+
+  <h1>Update Census</h1>
+
+  <form #censusForm="ngForm" (ngSubmit)="updateCensus()">
+
+    <label>Address</label>
+    <input type="text"
+           name="street"
+           [(ngModel)]="census.street"
+           required>
+
+    <label>City</label>
+    <input type="text"
+           name="city"
+           [(ngModel)]="census.city"
+           required>
+
+    <label>State</label>
+    <input type="text"
+           name="state"
+           [(ngModel)]="census.state"
+           required>
+
+    <label>Zip</label>
+    <input type="text"
+           name="zipCode"
+           [(ngModel)]="census.zipCode"
+           required>
+
+    <label>Number of People at Address</label>
+    <input type="number"
+           name="householdSize"
+           [(ngModel)]="census.householdSize"
+           required
+           min="1">
+
+    <label>Year</label>
+    <input type="number"
+           name="year"
+           [(ngModel)]="census.year"
+           required>
+
+    <label>Census Taker</label>
+    <input type="text"
+           name="censusTaker"
+           [(ngModel)]="census.censusTaker"
+           required>
+
+    <button type="submit" [disabled]="censusForm.invalid">
+      Save Changes
+    </button>
+
+    <button type="button" (click)="cancel()">
+      Cancel
+    </button>
+
+  </form>
+
+</div>
